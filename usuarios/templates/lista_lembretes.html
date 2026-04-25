@@ -1,0 +1,11 @@
+<h2>Meus Lembretes</h2>
+<form method="GET">
+    <input type="text" name="busca" placeholder="Buscar...">
+    <button type="submit">Pesquisar</button>
+</form>
+<ul>
+    {% for l in lembretes %}
+    <li>{{ l.titulo }} - <a href="{% url 'editar_lembrete' l.id %}">Editar</a></li>
+    {% endfor %}
+</ul>
+
