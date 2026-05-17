@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if lembrete %}Editar Lembrete{% else %}Novo Lembrete{% endif %}
+{% endblock %}
+
+{% block content %}
+    {% if lembrete %}
+        <h2>Editar Lembrete</h2>
+    {% else %}
+        <h2>Novo Lembrete</h2>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <label for="titulo">Título</label>
+        <input type="text" id="titulo" name="titulo"
+               value="{{ lembrete.titulo|default:'' }}"
+               placeholder="Digite o título do lembrete" required>
+
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" name="descricao"
+                  rows="4" placeholder="Descreva seu lembrete...">{{ lembrete.descricao|default:'' }}</textarea>
+
+        <div style="display:flex; gap:10px; margin-top:8px;">
+            <button type="submit" class="btn btn-primary">
+                {% if lembrete %}Salvar Alterações{% else %}Criar Lembrete{% endif %}
+            </button>
+            <a href="{% url 'lista_lembretes' %}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+
+    {% if lembrete %}
+        <hr style="margin:24px 0; border-color:#eee;">
+        <p style="font-size:0.85rem; color:#999;">
+            Criado em: {{ lembrete.data_criacao|date:"d/m/Y" }} às {{ lembrete.data_criacao|time:"H:i" }}
+        </p>
+    {% endif %}
+{% endblock %}

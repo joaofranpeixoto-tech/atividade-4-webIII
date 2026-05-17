@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h2>Login</h2>
+
+    {% if form.errors %}
+        <div style="background:#fdecea; border-left:4px solid #e74c3c; padding:10px 14px; border-radius:4px; margin-bottom:16px;">
+            Usuário ou senha inválidos. Tente novamente.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+
+    <p style="margin-top:16px; font-size:0.9rem;">
+        Não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a>
+    </p>
+{% endblock %}

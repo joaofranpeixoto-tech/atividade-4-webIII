@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Dashboard</h2>
+
+    <div class="msg-info">
+        Bem-vindo de volta, <strong>{{ user.username|capfirst }}</strong>!
+        Você está autenticado desde {{ user.last_login|date:"d/m/Y \à\s H:i" }}.
+    </div>
+
+    <p>Seu e-mail cadastrado: 
+        {% if user.email %}
+            {{ user.email|lower }}
+        {% else %}
+            <em>não informado</em>
+        {% endif %}
+    </p>
+
+    <p style="margin-top:12px;">
+        Membro desde: <strong>{{ user.date_joined|date:"d/m/Y" }}</strong>
+    </p>
+
+    <p style="margin-top: 24px;">
+        Você tem <strong>{{ total_lembretes }}</strong> lembrete{{ total_lembretes|pluralize }} cadastrado{{ total_lembretes|pluralize }}.
+    </p>
+
+    {% if total_lembretes == 0 %}
+        <p style="color:#888; margin-top:8px;">Que tal criar seu primeiro lembrete?</p>
+        <a href="{% url 'criar_lembrete' %}" class="btn btn-primary" style="margin-top:12px;">
+            + Criar Lembrete
+        </a>
+    {% else %}
+        <a href="{% url 'lista_lembretes' %}" class="btn btn-primary" style="margin-top:12px;">
+            Ver Meus Lembretes
+        </a>
+    {% endif %}
+{% endblock %}
